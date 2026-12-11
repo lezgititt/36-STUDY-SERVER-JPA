@@ -10,12 +10,12 @@
 
 ## 빌드와 실습
 
-Java 21과 Maven이 필요합니다.
+Java 21과 Maven으로 컴파일 상태를 확인할 수 있습니다.
 
 ```sh
 mvn compile
 ```
 
-DB 연결을 실습할 때는 H2를 TCP 서버 모드로 실행하고, [`persistence.xml`](src/main/resources/META-INF/persistence.xml)의 JDBC URL을 실습용 DB로 지정한 뒤 IDE에서 `jpabook.jpashop.JpaMain`을 실행합니다. 스키마 설정이 `create`이므로 기존 데이터가 없는 실습 전용 DB를 사용합니다.
+현재 포크는 [`Item.java`](src/main/java/jpabook/domain/Item.java)의 `@Column` 선언에서 컴파일이 멈춥니다. DB 연결 예제도 [`JpaMain.java`](src/main/java/jpabook/JpaMain.java)와 [`persistence.xml`](src/main/resources/META-INF/persistence.xml)의 영속성 유닛 이름이 서로 달라 추가 수정이 필요합니다. H2를 연결할 경우 스키마 설정이 `create`이므로 기존 데이터가 없는 실습 전용 DB를 사용합니다.
 
 **스택** · Java 21 · Jakarta Persistence · Hibernate · H2 · Maven
